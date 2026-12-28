@@ -1,0 +1,28 @@
+{
+  "title": "Full Ruelle entropy and prevalent quantum unique ergodicity in negative curvature",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>On a closed connected manifold of dimension at least two, a single Haar-null Borel set of smooth strictly negatively curved metrics contains all possible exceptions to quantum unique ergodicity for normalized Laplace eigenfunctions and quasimodes with unit-energy residual o(h/|log h|). Every semiclassical measure outside this set attains equality in Ruelle’s entropy inequality and is normalized Liouville measure. The exceptional set is also Haar-null in the logarithmic coordinates of each conformal class.</p><p>The proof uses a subexponential bound for the number of geodesic segments with nearby base traces and a local metric variation that separates the phases of the other pairs. A uniform estimate for moving metrics gives, through each prescribed base metric, a dense real linear space of perturbations on which every nonzero perturbation preserving negative curvature gives the same equality. The result leaves the prescribed center open.</p><p>For a positive logarithmic residual the paper gives an explicit sufficient condition for entropy to be at least five eighths of the mean sum of positive Lyapunov exponents. It also proves a scarring statement for hard spectral windows of every fixed positive logarithmic width.</p>",
+  "keywords": [
+    "quantum unique ergodicity",
+    "semiclassical measures",
+    "negative sectional curvature",
+    "Ruelle inequality",
+    "Kolmogorov-Sinai entropy",
+    "prevalence",
+    "logarithmic quasimodes"
+  ]
+}
