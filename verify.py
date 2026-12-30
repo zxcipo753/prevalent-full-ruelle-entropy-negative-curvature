@@ -310,6 +310,8 @@ def time_average_checks():
                     check("time average error", F(sum(i*t for i in range(k)), k)
                           == F((k-1)*t, 2) <= F(k*t, 2))
 
+    # Earlier sufficient width and supplementary prices, retained for
+    # comparison with the direct linear bound in the spectral-law theorem.
     for d, a, b, rate in product((2, 3, 4, 12), (F(1, 10), F(1), F(3, 2)),
                                   (2, 4), (2, 10)):
         lower = (d-1)*a
@@ -320,6 +322,9 @@ def time_average_checks():
         for expansion in (lower, F((d-1)*b), (lower+(d-1)*b)/2):
             entropy = expansion-F(d+3,k)-cost*k*width
             check("width loss", entropy >= F(5,8)*expansion)
+            check("linear residual", expansion - F(d-1,2)*width >= entropy)
+            check("linear residual",
+                  expansion - F(d-1,2)*3*a/4 >= F(5,8)*expansion)
 
     # Bounded supplemental prices. With probability vector proportional
     # to integers, discard names of mass below 1/M. An unused label is OK.
@@ -336,6 +341,135 @@ def time_average_checks():
             check("bounded prices", all(v <= 2*supplemental for v in rest))
 
 
+def covered_tuple_checks():
+    # Each two-block word at position i has symbols x_i and x_(i+1).
+    # The first symbol is specified by the preceding word, the second
+    # by the following word, in cyclic order. Each known comparison
+    # determines a block uniquely in this example. Repetitions are legal.
+    alphabet = range(2)
+    for size in (2, 4, 6, 8):
+        for weights in product(range(3), repeat=4):
+            total = sum(w*w for w in weights)
+            if not total:
+                continue
+            plus = minus = raw = 0
+            for symbols in product(alphabet, repeat=size):
+                forward = reverse = F(1)
+                weight = 1
+                for i, x in enumerate(symbols):
+                    prev_index = (i-1) % size
+                    next_index = (i+1) % size
+                    y = symbols[next_index]
+                    w = weights[2*x+y]
+                    if not w:
+                        break
+                    prefix = sum(z*z for z in weights[2*x:2*x+2])
+                    for target, prob in ((prev_index, F(prefix, total)),
+                                         (next_index, F(w*w, prefix))):
+                        if target > i:
+                            forward *= prob
+                        else:
+                            reverse *= prob
+                    weight *= w
+                else:
+                    check("two orders", forward*reverse*total**size == weight**2)
+                    plus += forward
+                    minus += reverse
+                    raw += weight
+            check("two orders", plus <= 1 and minus <= 1)
+            check("covered tuples", raw**2 <= plus*minus*total**size)
+            check("covered tuples", raw <= total**(size//2))
+
+
+def profile_checks():
+    # Finite analogues of the higher moment budget, the spectral density
+    # inequality and its equality case. Squared amplitudes model cell
+    # masses, and the extra mass is singular relative to these cells.
+    for p, delta, kappa in product((0, 1, 3, 17), (F(1,17), F(1,2), F(3)), (0, 1)):
+        r = int((p+3)/delta)+1
+        loss = p+1-kappa*r-(delta-kappa)*r
+        check("moment budget", loss == 1+p-r*delta and loss < -2)
+    for cells in (1, 2, 3, 5):
+        for amplitudes in product(range(4), repeat=cells):
+            mass = sum(a*a for a in amplitudes)
+            for singular in (0, 1, 3):
+                total = mass+singular
+                if not total:
+                    continue
+                affinity_sq = F(sum(amplitudes)**2, cells*total)
+                tv = F(singular,total)+sum(abs(F(a*a,total)-F(1,cells))
+                                          for a in amplitudes)
+                check("spectral law", affinity_sq <= F(mass,total))
+                check("spectral law", (affinity_sq == 1) ==
+                      (singular == 0 and len(set(amplitudes)) == 1))
+                check("profile stability", tv**2 <= 4*(1-affinity_sq))
+    # Rescale a hard window for Xi after selecting a center. hbar/h=1/t.
+    # This checks the affine identity and endpoints, not a logarithmic limit.
+    for t, c, sign in product((F(9,10), F(1), F(11,10)),
+                              (F(1,7), F(1,2), F(3)), (-1, 1)):
+        h_over_log = F(1,100)
+        center = (t*t-1)/(2*h_over_log)
+        xi = center+sign*c/2
+        energy = 1+2*h_over_log*xi
+        check("window rescaling", energy/(t*t)-1 == sign*c*h_over_log/(t*t))
+
+
+def offset_checks():
+    # Nonuniform rational block laws on binary names. Include m > T.
+    for length in range(1, 8):
+        for size in range(1, 5):
+            words = list(product(range(2), repeat=size))
+            den = len(words)*(len(words)+1)//2
+            q = {w: F(i+1, den) for i, w in enumerate(words)}
+            total = 0
+            for name in product(range(2), repeat=length):
+                probabilities = []
+                starts = []
+                for shift in range(size):
+                    seq = list(range(shift, length-size+1, size))
+                    starts.extend(seq)
+                    prob = F(1, 2**(length-size*len(seq)))
+                    for k in seq:
+                        prob *= q[name[k:k+size]]
+                    probabilities.append(prob)
+                check("block offsets", sorted(starts) == list(range(length-size+1)))
+                mean = sum(probabilities)/size
+                total += mean
+                geometric = F(1)
+                for prob in probabilities:
+                    geometric *= prob
+                check("block offsets", mean**size >= geometric > 0)
+            check("block probabilities", total == 1)
+
+
+def band_checks():
+    # We suppress the common Fourier factor 1/(2*pi).
+    # The mean distance of two points on [0,n] is n/3.
+    # For m equal grid cells the diagonal correction is n/(3*m**2).
+    for n, d in product(range(1, 7), (F(1, 4), F(3, 2), F(2), F(17, 3))):
+        ell = n/d
+        for m in range(1, 9):
+            mean = sum(abs(i-j) for i in range(m) for j in range(m))*F(n, m**3)
+            check("interval kernel", (mean + F(n, 3*m*m))/d == ell/3)
+        # The first moment bound has leading term ell*c**3/36.
+        # The angular estimate with theta=b*x is optimized at b=ell/2.
+        b = ell/2
+        upper_loss = b*ell/36 - b*b/36
+        for beta in (F(0), b/2, b, 3*b/2, 2*b):
+            check("angular cost", upper_loss-(beta*ell-beta**2)/36
+                  == (beta-b)**2/36)
+        # Average t**2/12 over -ell/2 < t < ell/2 for the sinc square.
+        lower_loss = 2*(ell/2)**3/(3*12*ell)
+        check("cubic coefficient", upper_loss == lower_loss == ell**2/144)
+        check("cubic coefficient", ell*upper_loss/2 == ell**3/288)
+    # First terms in c+t*log|(t-c/2)/(t+c/2)| off the band.
+    for t in (F(-7), F(-2, 3), F(2, 3), F(7)):
+        q = 1/(2*t)
+        check("conjugate kernel", 1-2*t*q == 0)
+        check("conjugate kernel", -2*t*q**3/3 == -1/(12*t**2))
+        check("conjugate kernel", all(t*q**k > 0 for k in range(5, 14, 2)))
+
+
 def main():
     geometry_checks()
     ibp_checks()
@@ -344,6 +478,10 @@ def main():
     lift_price_checks()
     budget_checks()
     time_average_checks()
+    covered_tuple_checks()
+    profile_checks()
+    offset_checks()
+    band_checks()
     for name, count in sorted(counts.items()):
         print(f"PASS  {name:25} {count:6d}")
     print(f"PASS  {sum(counts.values())} finite checks in {len(counts)} groups")

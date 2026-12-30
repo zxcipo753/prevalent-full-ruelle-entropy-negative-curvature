@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "eng",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>On a closed connected manifold of dimension at least two, a single Haar-null Borel set of smooth strictly negatively curved metrics contains all possible exceptions to quantum unique ergodicity for normalized Laplace eigenfunctions and quasimodes with unit-energy residual o(h/|log h|). Every semiclassical measure outside this set attains equality in Ruelle’s entropy inequality and is normalized Liouville measure. The exceptional set is also Haar-null in the logarithmic coordinates of each conformal class.</p><p>The proof uses a subexponential bound for the number of geodesic segments with nearby base traces and a local metric variation that separates the phases of the other pairs. A uniform estimate for moving metrics gives, through each prescribed base metric, a dense real linear space of perturbations on which every nonzero perturbation preserving negative curvature gives the same equality. The result leaves the prescribed center open.</p><p>For a positive logarithmic residual the paper gives an explicit sufficient condition for entropy to be at least five eighths of the mean sum of positive Lyapunov exponents. It also proves a scarring statement for hard spectral windows of every fixed positive logarithmic width.</p>",
+  "description": "<p>On a closed connected manifold of dimension at least two, outside one Haar-null Borel set of smooth strictly negatively curved metrics, every semiclassical measure of normalized Laplace eigenfunctions and unit-energy quasimodes of residual o(h/|log h|) attains equality in Ruelle’s entropy inequality and is Liouville probability. The same exceptional set is Haar-null in the logarithmic coordinates of every conformal class.</p><p>The first release treats simultaneous perturbations through a prescribed base metric, moving families, positive logarithmic residuals and concentration on periodic orbits in hard spectral windows. The conclusion at a prescribed center remains separate.</p><p>The revised source gives simultaneous avoidance of the exceptional set for nonzero perturbations in a dense linear space. At logarithmic scale it bounds the entropy deficit in terms of the spectral law and shows that the singular mass of the limiting law contributes at least that much Liouville mass. For surface metrics outside the exceptional set and a periodic orbit of exponent χ, the maximal limiting mass in the hard window |−h²Δ−1| ≤ ch/|log h| is c/(2πχ) − c³/(288πχ³) + O(c⁴) as c decreases to zero. The accompanying first-release PDF predates these refinements.</p>",
   "keywords": [
     "quantum unique ergodicity",
     "semiclassical measures",
@@ -23,6 +23,7 @@
     "Ruelle inequality",
     "Kolmogorov-Sinai entropy",
     "prevalence",
-    "logarithmic quasimodes"
+    "logarithmic quasimodes",
+    "spectral concentration"
   ]
 }
